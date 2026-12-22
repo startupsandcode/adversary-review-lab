@@ -45,3 +45,7 @@ The offline suite uses mocked Gateway responses. One optional regression uses a 
 Before each live comparison the server uses the Gateway key to check [team availability](https://vercel.com/docs/ai-gateway/sdks-and-apis/rest-api#team-availability-annotations) and pricing without sending the prompt. HTTP access must be available and all three models must be eligible. Only [openai/gpt-4o-mini](https://vercel.com/ai-gateway/models/openai/gpt-4o-mini) can have nonzero rates. Standard input and output prices must be at most $0.15 and $0.60 per million tokens respectively. The other two models must still list zero rates. Missing models or unverifiable prices block the run. We recommend a $1 nonrenewing key budget in Vercel. The app cannot verify the key limit or remaining free credits. Usage may consume paid credits.
 
 Each comparison makes up to six generation calls with no retries. Answers have 75 seconds and 1,800 output tokens each. All judges have 150 seconds. Nemotron gets 8,192 output tokens for judging. The other judges get 4,096 each. Incomplete responses are excluded and the report records `incomplete_details.reason` when available. Only one comparison runs at a time. Reasoning can count toward each output limit.
+
+## License
+
+[MIT](LICENSE)
